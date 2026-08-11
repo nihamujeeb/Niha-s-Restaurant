@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Niha's Restaurant</title>
+
+    <style>
+
+        /* =========================
+           BASIC CSS
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff8f0;
+            color: #333;
+        }
+
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        header {
+            background-color: #3b1f14;
+            color: white;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 20px 8%;
+
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+
+            margin-left: 25px;
+            font-size: 17px;
+
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffb347;
+        }
+
+
+        /* =========================
+           HOME
+        ========================= */
+
+        .home {
+            height: 500px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            color: white;
+
+            background: linear-gradient(
+                rgba(59, 31, 20, 0.75),
+                rgba(59, 31, 20, 0.75)
+            ),
+            linear-gradient(135deg, #d2691e, #8b4513);
+        }
+
+        .home-content {
+            animation: slideUp 1.5s ease;
+        }
+
+        .home h1 {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .home p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+
+            background-color: #ff9f1c;
+            color: white;
+
+            padding: 14px 30px;
+
+            border-radius: 30px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #e67e00;
+            transform: scale(1.1);
+        }
+
+
+        /* =========================
+           ABOUT
+        ========================= */
+
+        .about {
+            text-align: center;
+
+            padding: 70px 15%;
+
+            background-color: white;
+        }
+
+        .about h2,
+        .menu h2,
+        .contact h2 {
+            color: #3b1f14;
+
+            font-size: 35px;
+
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+
+        /* =========================
+           MENU
+        ========================= */
+
+        .menu {
+            text-align: center;
+
+            padding: 70px 8%;
+
+            background-color: #fff0dc;
+        }
+
+        .menu-container {
+            display: flex;
+
+            justify-content: center;
+
+            gap: 25px;
+
+            flex-wrap: wrap;
+
+            margin-top: 40px;
+        }
+
+
+        /* FOOD CARD */
+
+        .food-card {
+            width: 250px;
+
+            background-color: white;
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+
+            transition: 0.4s;
+        }
+
+        .food-card:hover {
+            transform: translateY(-12px);
+
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .food-img {
+            font-size: 65px;
+
+            background-color: #fff3e0;
+
+            padding: 15px;
+
+            border-radius: 15px;
+
+            margin-bottom: 20px;
+        }
+
+        .food-card h3 {
+            font-size: 24px;
+
+            color: #3b1f14;
+
+            margin-bottom: 10px;
+        }
+
+        .food-card p {
+            line-height: 1.5;
+
+            font-size: 14px;
+
+            margin-bottom: 15px;
+        }
+
+        .food-card h4 {
+            color: #e67e00;
+
+            font-size: 20px;
+
+            margin-bottom: 15px;
+        }
+
+        .food-card button {
+            background-color: #3b1f14;
+
+            color: white;
+
+            border: none;
+
+            padding: 10px 20px;
+
+            border-radius: 20px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .food-card button:hover {
+            background-color: #ff9f1c;
+
+            transform: scale(1.08);
+        }
+
+
+        /* =========================
+           CONTACT
+        ========================= */
+
+        .contact {
+            text-align: center;
+
+            padding: 70px 20px;
+
+            background-color: white;
+        }
+
+        .contact p {
+            margin: 12px;
+
+            font-size: 17px;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background-color: #3b1f14;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 20px;
+        }
+
+
+        /* =========================
+           ANIMATION
+        ========================= */
+
+        @keyframes slideUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 8px;
+            }
+
+            .home h1 {
+                font-size: 35px;
+            }
+
+            .menu-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">
+            🍴 Niha's Restaurant
+        </div>
+
+        <nav>
+
+            <a href="#home">Home</a>
+
+            <a href="#about">About</a>
+
+            <a href="#menu">Menu</a>
+
+            <a href="#contact">Contact</a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- HOME -->
+
+    <section class="home" id="home">
+
+        <div class="home-content">
+
+            <h1>Welcome to Niha's Restaurant</h1>
+
+            <p>
+                Delicious Food • Fresh Ingredients • Great Taste
+            </p>
+
+            <a href="#menu" class="btn">
+                Explore Menu
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ABOUT -->
+
+    <section class="about" id="about">
+
+        <h2>About Us</h2>
+
+        <p>
+            Welcome to Niha's Restaurant!
+            We serve fresh and delicious food made with love.
+            Our goal is to give you a wonderful dining experience
+            with amazing taste and quality.
+        </p>
+
+    </section>
+
+
+
+    <!-- MENU -->
+
+    <section class="menu" id="menu">
+
+        <h2>Our Menu</h2>
+
+
+        <div class="menu-container">
+
+
+            <!-- PIZZA -->
+
+            <div class="food-card">
+
+                <div class="food-img">
+                    🍕
+                </div>
+
+                <h3>Pizza</h3>
+
+                <p>
+                    Fresh cheesy pizza with delicious toppings.
+                </p>
+
+                <h4>Rs. 800</h4>
+
+                <button>
+                    Order Now
+                </button>
+
+            </div>
+
+
+
+            <!-- BURGER -->
+
+            <div class="food-card">
+
+                <div class="food-img">
+                    🍔
+                </div>
+
+                <h3>Burger</h3>
+
+                <p>
+                    Juicy burger with fresh vegetables and cheese.
+                </p>
+
+                <h4>Rs. 500</h4>
+
+                <button>
+                    Order Now
+                </button>
+
+            </div>
+
+
+
+            <!-- PASTA -->
+
+            <div class="food-card">
+
+                <div class="food-img">
+                    🍝
+                </div>
+
+                <h3>Pasta</h3>
+
+                <p>
+                    Creamy and delicious pasta made with fresh ingredients.
+                </p>
+
+                <h4>Rs. 650</h4>
+
+                <button>
+                    Order Now
+                </button>
+
+            </div>
+
+
+
+            <!-- CHICKEN -->
+
+            <div class="food-card">
+
+                <div class="food-img">
+                    🍗
+                </div>
+
+                <h3>Chicken</h3>
+
+                <p>
+                    Crispy and tasty chicken with special spices.
+                </p>
+
+                <h4>Rs. 700</h4>
+
+                <button>
+                    Order Now
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- CONTACT -->
+
+    <section class="contact" id="contact">
+
+        <h2>Contact Us</h2>
+
+        <p>📍 Peshawar, Pakistan</p>
+
+        <p>📞 0300-1234567</p>
+
+        <p>📧 nihasrestaurant@gmail.com</p>
+
+    </section>
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 Niha's Restaurant | All Rights Reserved
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>
